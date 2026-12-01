@@ -1,0 +1,164 @@
+{
+  "extensions": [
+    {
+      "container": false,
+      "hasImageHeaders": false,
+      "nsfw": false,
+      "hasCover": false,
+      "hosts": ["atsu.moe"],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "atsumaru.js",
+      "name": "Atsumaru",
+      "files": {"atsumaru.js": "7e81049936e8ca71beac16e1b2ab2cd778211fd629b6a684f2d434b03402bebd"},
+      "id": "atsumaru",
+      "api": 1,
+      "lang": "en",
+      "limits": {
+        "image": 4,
+        "api": 2
+      }
+    },
+    {
+      "container": false,
+      "hasImageHeaders": false,
+      "nsfw": false,
+      "hasCover": true,
+      "hosts": ["dynasty-scans.com"],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "dynasty.js",
+      "name": "Dynasty Scans",
+      "files": {"dynasty.js": "2813e60691844ce3b06d7de48120a6065efbce0faa9d630b494b989abfb8179b"},
+      "id": "dynasty",
+      "api": 1,
+      "lang": "en",
+      "limits": {
+        "image": 4,
+        "api": 1
+      }
+    },
+    {
+      "container": false,
+      "hasImageHeaders": false,
+      "nsfw": false,
+      "hasCover": false,
+      "hosts": ["hachiraw.net"],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "hachiraw.js",
+      "name": "Hachiraw",
+      "files": {"hachiraw.js": "95148e04717fd40cac003c9e877706173fbb18ddf3cbd50cb24403fd585ee690"},
+      "id": "hachiraw",
+      "api": 1,
+      "lang": "ja",
+      "limits": {
+        "image": 4,
+        "api": 2
+      }
+    },
+    {
+      "container": false,
+      "hasImageHeaders": false,
+      "nsfw": true,
+      "hasCover": false,
+      "hosts": ["imhentai.xxx"],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "imhentai.js",
+      "name": "IMHentai",
+      "files": {
+        "imhentai.js": "9d0b5f2950fd09362d3d1c0d9f69a2f8430e7a9ce9115915642b3dc2e536bbc0",
+        "lib/galleryadults.js": "f3a4b0f87765360ccf5fc20d33b091db57673f39b1b9a336f648f795b8b988f2"
+      },
+      "id": "imhentai",
+      "api": 1,
+      "lang": "all",
+      "limits": {
+        "image": 4,
+        "api": 2
+      }
+    },
+    {
+      "container": false,
+      "hasImageHeaders": false,
+      "nsfw": false,
+      "hasCover": false,
+      "hosts": ["klz9.com"],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "klmanga.js",
+      "name": "KL Manga",
+      "files": {"klmanga.js": "a655dffd453482120a443c07e215991f8028cc39ed510f3ce215d6272dba2aa2"},
+      "id": "klmanga",
+      "api": 1,
+      "lang": "ja",
+      "limits": {
+        "image": 4,
+        "api": 2
+      }
+    },
+    {
+      "container": false,
+      "hasImageHeaders": true,
+      "nsfw": false,
+      "hasCover": false,
+      "hosts": ["mangadex.org"],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "mangadex.js",
+      "name": "MangaDex",
+      "files": {"mangadex.js": "9ec13286c2e94b113ad0bfe7628a94aab8d18898d12ebeee660df0246a76b406"},
+      "id": "mangadex",
+      "api": 1,
+      "lang": "all",
+      "limits": {
+        "image": 4,
+        "api": 3
+      }
+    },
+    {
+      "container": true,
+      "hasImageHeaders": false,
+      "nsfw": false,
+      "hasCover": false,
+      "hosts": ["pdftoshokan.com"],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "pdftoshokan.js",
+      "name": "PDFToshokan",
+      "files": {"pdftoshokan.js": "4cc66cbb0351927d5db74f8c22a42a13f8c6d84aa5ab58c727c13f20698f1b57"},
+      "id": "pdftoshokan",
+      "api": 1,
+      "lang": "ja",
+      "limits": {
+        "image": 4,
+        "api": 4
+      }
+    },
+    {
+      "container": false,
+      "hasImageHeaders": true,
+      "nsfw": false,
+      "hasCover": false,
+      "hosts": ["rawotaku.com"],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "rawotaku.js",
+      "name": "Raw Otaku",
+      "files": {
+        "lib/mangareader.js": "457daba0299944d882a1ac19cc12bb0e511d5ccb6f550812e86d0d9fa2dffafa",
+        "rawotaku.js": "fd2f3b92865dae9e550913ec54dbf1ec5377bc8d39d09b5e12fbf5de8db09b30"
+      },
+      "id": "rawotaku",
+      "api": 1,
+      "lang": "ja",
+      "limits": {
+        "image": 4,
+        "api": 2
+      }
+    }
+  ],
+  "format": 1,
+  "name": "Mekuri"
+}
