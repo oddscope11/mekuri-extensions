@@ -39,6 +39,29 @@
       }
     },
     {
+      "container": true,
+      "hasImageHeaders": false,
+      "nsfw": false,
+      "hasCover": false,
+      "hosts": [
+        "server.elscione.com",
+        "server.elsci.one"
+      ],
+      "hasFollow": true,
+      "kind": "text",
+      "version": 1,
+      "entry": "elscione.js",
+      "name": "Elscione",
+      "files": {"elscione.js": "9edc6c566fd0d8a413ced36ff6900e556641bf13202e0397c414fd4fc28b3772"},
+      "id": "elscione",
+      "api": 1,
+      "lang": "all",
+      "limits": {
+        "image": 2,
+        "api": 1
+      }
+    },
+    {
       "container": false,
       "hasImageHeaders": false,
       "nsfw": false,
