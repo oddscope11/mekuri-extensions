@@ -9,10 +9,11 @@ const AVIF_MAGIC = "CUSTOM_AVIF_PDF\n";
 const PDF_14_HEADER_B64 = "JVBERi0xLjQKJcLjz9MK";
 
 const MANGA_URL_RE = /^https?:\/\/(?:www\.)?pdftoshokan\.com\/manga\/(\d+)\/?$/;
-const HES_KEY_RE = /"key"\s*:\s*"([^"]+)"/;
-const HES_ATTR_RE = /"randAttr"\s*:\s*"([^"]+)"/;
-const HES_TRAP_RE = /"trapClass"\s*:\s*"([^"]+)"/;
+const HES_KEY_RE = /["']?key["']?\s*:\s*["']([^"']+)["']/;
+const HES_ATTR_RE = /["']?randAttr["']?\s*:\s*["']([^"']+)["']/;
+const HES_TRAP_RE = /["']?trapClass["']?\s*:\s*["']([^"']+)["']/;
 const CSS_BLOCK_RE = /([^{}]+)\{([^}]*)\}/g;
+const CSS_BG_RE = /([a-zA-Z][a-zA-Z0-9_-]*)\s*\{[^}]*background-image\s*:\s*url\(\s*["']?(https?:\/\/[^"')]+)["']?\s*\)/g;
 const CSS_HIDE_RE = /(?:display\s*:\s*none|visibility\s*:\s*hidden|opacity\s*:\s*0(?:\D|$)|font-size\s*:\s*0(?:\D|$)|width\s*:\s*0(?:\D|$)|height\s*:\s*0(?:\D|$)|clip\s*:)/i;
 const CLASS_RE = /\.([a-zA-Z0-9_-]+)/g;
 const SCRIPT_MANGA_RE = /\/manga\/(\d+)/g;
@@ -109,6 +110,7 @@ function parseListing(doc) {
   }
   addTraps(Array.from(trapPaths));
 
+  const tagCovers = Object.create(null);
   for (const st of doc.select("style")) {
     const css = st.data();
     let m;
@@ -118,6 +120,10 @@ function parseListing(doc) {
       let cm;
       CLASS_RE.lastIndex = 0;
       while ((cm = CLASS_RE.exec(m[1])) !== null) trapClasses.add(cm[1]);
+    }
+    CSS_BG_RE.lastIndex = 0;
+    while ((m = CSS_BG_RE.exec(css)) !== null) {
+      tagCovers[m[1].toLowerCase()] = m[2];
     }
   }
 
@@ -143,7 +149,12 @@ function parseListing(doc) {
     const title = link.text().trim() || el.selectFirst("h3.entry-title")?.text().trim() || "";
     if (!title) continue;
     const img = el.selectFirst(".entry-content img, img");
-    items.push({ key: path, title, cover: img ? imgSrc(img) : "" });
+    let cover = img ? imgSrc(img) : "";
+    if (!cover) {
+      const bgEl = el.selectFirst(".entry-content p > *");
+      if (bgEl) cover = tagCovers[bgEl.tagName().toLowerCase()] || "";
+    }
+    items.push({ key: path, title, cover });
   }
   const hasMore = doc.selectFirst("nav.pagination a.next, a.next.page-numbers") !== null;
   return { items, hasMore };
@@ -273,7 +284,7 @@ function openVolumeFile(f) {
 
 export default {
   api: 1,
-  version: 1,
+  version: 2,
   id: "pdftoshokan",
   name: "PDFToshokan",
   lang: "ja",
