@@ -1,0 +1,37 @@
+{
+  "atsumaru": {
+    "repo": "keiyoushi/extensions-source",
+    "paths": ["src/en/atsumaru"],
+    "synced": "6650f51"
+  },
+  "dynasty": {
+    "repo": "keiyoushi/extensions-source",
+    "paths": ["src/en/dynasty"],
+    "synced": "39991e7"
+  },
+  "hachiraw": {
+    "repo": "keiyoushi/extensions-source",
+    "paths": ["src/ja/hachiraw"],
+    "synced": "92906c0"
+  },
+  "imhentai": {
+    "repo": "keiyoushi/extensions-source",
+    "paths": ["src/all/imhentai", "lib-multisrc/galleryadults"],
+    "synced": "bcb5d55"
+  },
+  "klmanga": {
+    "repo": "keiyoushi/extensions-source",
+    "paths": ["src/ja/kisslove"],
+    "synced": "54ee2d5"
+  },
+  "mangadex": {
+    "repo": "keiyoushi/extensions-source",
+    "paths": ["src/all/mangadex"],
+    "synced": "92906c0"
+  },
+  "rawotaku": {
+    "repo": "keiyoushi/extensions-source",
+    "paths": ["src/ja/rawotaku", "lib-multisrc/mangareader"],
+    "synced": "6d34777"
+  }
+}

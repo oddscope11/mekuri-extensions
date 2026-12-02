@@ -13,6 +13,9 @@ Web source extensions for [Mekuri](../mekuri): plain ES modules executed inside 
 ../mekuri/tools/ext.sh run   atsumaru.js open <releaseKey>
 ../mekuri/tools/ext.sh check atsumaru.js "witch hat"
 ../mekuri/tools/ext.sh index . --name "Mekuri"   # regenerate index.json after ANY edit
+./watch.py                                       # check Keiyoushi/Mihon for new upstream commits
+./watch.py diff atsumaru                         # inspect upstream patch diffs to mirror
+./watch.py mark atsumaru <sha>                   # record synced upstream commit
 ```
 
 Local test on a connected phone:
