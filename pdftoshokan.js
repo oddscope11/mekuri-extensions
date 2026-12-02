@@ -243,22 +243,26 @@ function navHeaders(referer, cookies) {
   return h;
 }
 
+function parseAvifSlices(f, startPos) {
+  let pos = startPos;
+  const n = f.readU32BE(pos);
+  pos += 4;
+  if (n < 1 || n > MAX_AVIF_PAGES) throw new Error(`invalid AVIF container page count: ${n}`);
+  const slices = [];
+  for (let i = 0; i < n; i++) {
+    const len = f.readU32BE(pos + 8);
+    pos += 12;
+    if (len <= 0 || pos + len > f.size) throw new Error(`corrupt AVIF container entry ${i}`);
+    slices.push([pos, len]);
+    pos += len;
+  }
+  return { type: "slices", file: f, slices };
+}
+
 function openVolumeFile(f) {
   const head = f.readAscii(0, 64);
   if (head.startsWith(AVIF_MAGIC)) {
-    let pos = AVIF_MAGIC.length;
-    const n = f.readU32BE(pos);
-    pos += 4;
-    if (n < 1 || n > MAX_AVIF_PAGES) throw new Error(`invalid AVIF container page count: ${n}`);
-    const slices = [];
-    for (let i = 0; i < n; i++) {
-      const len = f.readU32BE(pos + 8);
-      pos += 12;
-      if (len <= 0 || pos + len > f.size) throw new Error(`corrupt AVIF container entry ${i}`);
-      slices.push([pos, len]);
-      pos += len;
-    }
-    return { type: "slices", file: f, slices };
+    return parseAvifSlices(f, AVIF_MAGIC.length);
   }
   if (head.startsWith("%PDF-")) {
     return { type: "file", file: f, format: "pdf" };
@@ -279,12 +283,16 @@ function openVolumeFile(f) {
     const fixed = f.patch(nl + 1, prefix);
     return { type: "file", file: fixed, format: "pdf" };
   }
+  // Headerless AVIF container: u32 pageCount, u32 w, u32 h, u32 len, then ISO BMFF ("....ftyp") frame.
+  if (f.size > 28 && f.readAscii(20, 4) === "ftyp") {
+    return parseAvifSlices(f, 0);
+  }
   throw new Error("unrecognized volume payload");
 }
 
 export default {
   api: 1,
-  version: 2,
+  version: 3,
   id: "pdftoshokan",
   name: "PDFToshokan",
   lang: "ja",
