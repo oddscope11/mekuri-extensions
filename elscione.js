@@ -169,7 +169,7 @@ function titleFromPath(href) {
 
 export default {
   api: 1,
-  version: 3,
+  version: 4,
   id: "elscione",
   name: "Elscione",
   lang: "all",
@@ -178,12 +178,6 @@ export default {
   hosts: ["server.elscione.com", "server.elsci.one"],
   limits: { api: 1, image: 2 },
   container: true,
-
-  popular(page) {
-    // 1 polite request cached 30 min: Japanese light novels, newest first.
-    const list = seriesList(JP_LN).slice().sort((a, b) => b.time - a.time);
-    return paginate(list, page);
-  },
 
   latest(page) {
     // 2 polite requests cached 30 min: JP + EN light novels merged by upload date.
@@ -194,7 +188,7 @@ export default {
 
   search(query, page) {
     const q = mk.util.normalizeJa((query || "").trim());
-    if (!q) return this.popular(page);
+    if (!q) return this.latest(page);
     const terms = q.split(/\s+/).filter(Boolean);
     const all = seriesList(JP_LN).concat(seriesList(EN_LN), seriesList(TMW));
     const hits = [];
