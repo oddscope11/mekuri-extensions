@@ -141,14 +141,17 @@
       "hasImageHeaders": true,
       "nsfw": false,
       "hasCover": false,
-      "hosts": ["rawotaku.com"],
+      "hosts": [
+        "jmanga.gripe",
+        "rawotaku.com"
+      ],
       "hasFollow": true,
-      "version": 1,
+      "version": 2,
       "entry": "rawotaku.js",
       "name": "Raw Otaku",
       "files": {
         "lib/mangareader.js": "457daba0299944d882a1ac19cc12bb0e511d5ccb6f550812e86d0d9fa2dffafa",
-        "rawotaku.js": "fd2f3b92865dae9e550913ec54dbf1ec5377bc8d39d09b5e12fbf5de8db09b30"
+        "rawotaku.js": "91bd330e70a3f2cafe337b4192d1592e1eb79039c65e15fdf53b99dd147b5581"
       },
       "id": "rawotaku",
       "api": 1,
