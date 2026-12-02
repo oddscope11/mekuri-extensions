@@ -27,7 +27,12 @@ function h5aiList(href, ttl) {
   if (cached) return cached;
   const res = mk.http.fetch(BASE + "/?", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    headers: {
+      "Content-Type": "application/json;charset=UTF-8",
+      "Accept": "*/*",
+      "Origin": BASE,
+      "Referer": BASE + "/",
+    },
     body: JSON.stringify({ action: "get", items: { href, what: 1 } }),
     cache: false,
   });
@@ -155,7 +160,7 @@ function titleFromPath(href) {
 
 export default {
   api: 1,
-  version: 1,
+  version: 2,
   id: "elscione",
   name: "Elscione",
   lang: "all",
