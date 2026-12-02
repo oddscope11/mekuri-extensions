@@ -21,11 +21,8 @@ const EN_LN = {
   lang: "en",
 };
 
-function h5aiList(href, ttl) {
-  const key = "dir:" + href;
-  const cached = mk.memo.get(key);
-  if (cached) return cached;
-  const res = mk.http.fetch(BASE + "/?", {
+function h5aiPost(href) {
+  return mk.http.fetch(BASE + "/?", {
     method: "POST",
     headers: {
       "Content-Type": "application/json;charset=UTF-8",
@@ -36,6 +33,18 @@ function h5aiList(href, ttl) {
     body: JSON.stringify({ action: "get", items: { href, what: 1 } }),
     cache: false,
   });
+}
+
+function h5aiList(href, ttl) {
+  const key = "dir:" + href;
+  const cached = mk.memo.get(key);
+  if (cached) return cached;
+  let res = h5aiPost(href);
+  if (res.status === 403) {
+    // Refresh Elscione's 6-hour download_token / PHPSESSID session cookie via a normal GET /, then retry once.
+    mk.http.fetch(BASE + "/", { cache: false });
+    res = h5aiPost(href);
+  }
   if (!res.ok) throw new Error("HTTP " + res.status);
   const data = JSON.parse(res.body);
   const raw = Array.isArray(data.items) ? data.items : [];
@@ -160,7 +169,7 @@ function titleFromPath(href) {
 
 export default {
   api: 1,
-  version: 2,
+  version: 3,
   id: "elscione",
   name: "Elscione",
   lang: "all",
@@ -250,7 +259,13 @@ export default {
     let file = mk.file.existing(cacheKey);
     if (!file) {
       if (cachedOnly) return null;
-      file = mk.file.download(cacheKey, BASE + release, { image: false });
+      try {
+        file = mk.file.download(cacheKey, BASE + release, { image: false });
+      } catch (e) {
+        if (!String(e).includes("403")) throw e;
+        mk.http.fetch(BASE + "/", { cache: false });
+        file = mk.file.download(cacheKey, BASE + release, { image: false });
+      }
     }
     return { type: "file", file, format: "epub" };
   },
