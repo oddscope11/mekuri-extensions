@@ -28,12 +28,18 @@ def gh(path: str, accept: str = "application/vnd.github+json"):
 def new_commits(entry: dict) -> list[dict]:
     repo = entry["repo"]
     synced = entry.get("synced", "")
+    since = entry.get("since", "")
     seen = {}
     for p in entry["paths"]:
-        q = urllib.parse.urlencode({"path": p, "per_page": 10})
+        params = {"path": p, "per_page": 10}
+        if since:
+            params["since"] = since
+        q = urllib.parse.urlencode(params)
         for c in gh(f"repos/{repo}/commits?{q}"):
             sha = c["sha"]
             if synced and sha.startswith(synced):
+                break
+            if since and c["commit"]["committer"]["date"] <= since:
                 break
             seen[sha] = c
     return sorted(seen.values(), key=lambda c: c["commit"]["committer"]["date"], reverse=True)
@@ -74,9 +80,11 @@ def cmd_diff(data: dict, ext_id: str):
 def cmd_mark(data: dict, ext_id: str, sha: str):
     if ext_id not in data:
         sys.exit(f"Unknown extension id: {ext_id}")
-    data[ext_id]["synced"] = sha[:7]
+    info = gh(f"repos/{data[ext_id]['repo']}/commits/{sha}")
+    data[ext_id]["synced"] = info["sha"][:7]
+    data[ext_id]["since"] = info["commit"]["committer"]["date"]
     UPSTREAM.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
-    print(f"Marked {ext_id} synced at {sha[:7]}")
+    print(f"Marked {ext_id} synced at {info['sha'][:7]} ({data[ext_id]['since'][:10]})")
 
 
 def main():
