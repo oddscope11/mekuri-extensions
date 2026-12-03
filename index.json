@@ -162,6 +162,28 @@
     },
     {
       "container": false,
+      "hasImageHeaders": false,
+      "nsfw": false,
+      "hasCover": false,
+      "hosts": [
+        "rawfree.guru",
+        "rawfree.news"
+      ],
+      "hasFollow": true,
+      "version": 1,
+      "entry": "rawfree.js",
+      "name": "Rawfree",
+      "files": {"rawfree.js": "69f42efcc4eba9e3cc75de2728ad978ff293ac5b8a395304f6c14edc9030bda4"},
+      "id": "rawfree",
+      "api": 1,
+      "lang": "ja",
+      "limits": {
+        "image": 4,
+        "api": 2
+      }
+    },
+    {
+      "container": false,
       "hasImageHeaders": true,
       "nsfw": false,
       "hasCover": false,

@@ -43,6 +43,14 @@
     ],
     "synced": "92906c0"
   },
+  "rawfree": {
+    "repo": "keiyoushi/extensions-source",
+    "paths": [
+      "src/ja/rawfree",
+      "lib-multisrc/zing"
+    ],
+    "synced": "2bf081e"
+  },
   "rawotaku": {
     "repo": "keiyoushi/extensions-source",
     "paths": [

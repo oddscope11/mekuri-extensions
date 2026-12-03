@@ -15,6 +15,7 @@ Open **Browse → Extensions → Repos → Add repo** and paste the URL to `inde
 - `klmanga.js` — KL Manga (`ja`)
 - `mangadex.js` — MangaDex (`all`)
 - `pdftoshokan.js` — PDFToshokan (`ja`, container volumes)
+- `rawfree.js` — Rawfree (`ja`)
 - `rawotaku.js` — Raw Otaku (`ja`, via `lib/mangareader.js`)
 
 ## Updating the index
